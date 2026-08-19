@@ -9,14 +9,6 @@ def test_get_user_by_id():
     assert "username" in data
     assert "email" in data
 
-# Send the GET request.
-# Assert the status code is 200.
-# Convert the response JSON into Python data.
-# Assert that the returned data is a list.
-# Assert that the list is not empty.
-# Pick one user from the collection. The simplest choice is the first user.
-# Verify that this user contains these keys:
-#id, name, username, email
 def test_get_users():
     response = requests.get("https://jsonplaceholder.typicode.com/users")
     assert response.status_code == 200
@@ -28,3 +20,18 @@ def test_get_users():
     assert "name" in user
     assert "username" in user
     assert "email" in user
+
+def test_create_user():
+    new_user = {
+        "name": "Anna Smith",
+        "username": "annasmith",
+        "email": "anna.smith@test.com"
+    }
+    response = requests.post("https://jsonplaceholder.typicode.com/users", json=new_user)
+    data = response.json()
+    assert response.status_code == 201
+    assert "id" in data
+    assert data["name"] == new_user["name"]
+    assert data["username"] == new_user["username"]
+    assert data["email"] == new_user["email"]
+
