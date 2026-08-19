@@ -35,3 +35,11 @@ def test_create_user():
     assert data["username"] == new_user["username"]
     assert data["email"] == new_user["email"]
 
+def test_update_user_email():
+    new_email = "updated.user@test.com"
+    user = {"email": new_email}
+    response = requests.patch("https://jsonplaceholder.typicode.com/users/1", json=user)
+    data = response.json()
+    assert response.status_code == 200
+    assert data["email"] == new_email
+    assert data["id"] == 1
