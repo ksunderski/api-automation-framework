@@ -7,7 +7,7 @@ def test_create_post():
         "body": "Python requests make more sense now",
         "userId": 3
     }
-    response = requests.post(url, json = new_post)
+    response = requests.post(url, json=new_post)
     data = response.json()
     assert response.status_code == 201
     assert "id" in data
