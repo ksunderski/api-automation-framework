@@ -43,3 +43,9 @@ def test_update_user_email():
     assert response.status_code == 200
     assert data["email"] == new_email
     assert data["id"] == 1
+
+def test_delete_user():
+    response = requests.delete("https://jsonplaceholder.typicode.com/users/1")
+    data = response.json()
+    assert response.status_code == 200
+    assert data == {}
