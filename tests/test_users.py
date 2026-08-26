@@ -1,7 +1,8 @@
 import requests
+from config.config import BASE_URL
 
 def test_get_user_by_id():
-    response = requests.get("https://jsonplaceholder.typicode.com/users/1")
+    response = requests.get(BASE_URL + "/users/1")
     assert response.status_code == 200
     data = response.json()
     assert data["id"] == 1
@@ -10,7 +11,7 @@ def test_get_user_by_id():
     assert "email" in data
 
 def test_get_users():
-    response = requests.get("https://jsonplaceholder.typicode.com/users")
+    response = requests.get(BASE_URL + "/users")
     assert response.status_code == 200
     data = response.json()
     assert isinstance(data, list)
@@ -27,7 +28,7 @@ def test_create_user():
         "username": "annasmith",
         "email": "anna.smith@test.com"
     }
-    response = requests.post("https://jsonplaceholder.typicode.com/users", json=new_user)
+    response = requests.post(BASE_URL + "/users", json=new_user)
     data = response.json()
     assert response.status_code == 201
     assert "id" in data
@@ -38,14 +39,14 @@ def test_create_user():
 def test_update_user_email():
     new_email = "updated.user@test.com"
     user = {"email": new_email}
-    response = requests.patch("https://jsonplaceholder.typicode.com/users/1", json=user)
+    response = requests.patch(BASE_URL + "/users/1", json=user)
     data = response.json()
     assert response.status_code == 200
     assert data["email"] == new_email
     assert data["id"] == 1
 
 def test_delete_user():
-    response = requests.delete("https://jsonplaceholder.typicode.com/users/1")
+    response = requests.delete(BASE_URL + "/users/1")
     data = response.json()
     assert response.status_code == 200
     assert data == {}
