@@ -1,4 +1,6 @@
 import requests
+
+from clients.api_client import ApiClient
 from config.config import BASE_URL
 
 def test_create_post():
@@ -31,7 +33,8 @@ def test_create_post_with_id():
     assert "id" in data
 
 def test_get_posts():
-    response = requests.get(BASE_URL + "/posts")
+    client = ApiClient()
+    response = client.get("/posts")
     posts = response.json()
     assert response.status_code == 200
     assert isinstance(posts, list)
@@ -45,7 +48,8 @@ def test_get_posts():
 
 def test_get_post_by_id():
     post_id = 1
-    response = requests.get(f"{BASE_URL}/posts/{post_id}")
+    client = ApiClient()
+    response = client.get(f"/posts/{post_id}")
     post = response.json()
     assert response.status_code == 200
     assert isinstance(post, dict)

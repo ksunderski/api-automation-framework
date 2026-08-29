@@ -1,8 +1,9 @@
-import requests
-from config.config import BASE_URL
+from clients.api_client import ApiClient
+
 
 def test_get_comments():
-    response = requests.get(BASE_URL + "/comments")
+    client = ApiClient()
+    response = client.get("/comments")
     assert response.status_code == 200
     comments = response.json()
     assert type(comments) == list
@@ -15,7 +16,8 @@ def test_get_comments():
 
 def test_get_comment_by_id():
     comment_id = 1
-    response = requests.get(f"{BASE_URL}/comments/{comment_id}")
+    client = ApiClient()
+    response = client.get(f"/comments/{comment_id}")
     assert response.status_code == 200
     comment = response.json()
     assert isinstance(comment, dict)

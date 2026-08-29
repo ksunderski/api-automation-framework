@@ -3,7 +3,8 @@ from config.config import BASE_URL
 from clients.api_client import ApiClient
 
 def test_get_user_by_id():
-    response = requests.get(BASE_URL + "/users/1")
+    client = ApiClient()
+    response = client.get("/users/1")
     assert response.status_code == 200
     data = response.json()
     assert data["id"] == 1
