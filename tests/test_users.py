@@ -1,5 +1,6 @@
 import requests
 from config.config import BASE_URL
+from clients.api_client import ApiClient
 
 def test_get_user_by_id():
     response = requests.get(BASE_URL + "/users/1")
@@ -11,7 +12,8 @@ def test_get_user_by_id():
     assert "email" in data
 
 def test_get_users():
-    response = requests.get(BASE_URL + "/users")
+    client = ApiClient()
+    response = client.get("/users")
     assert response.status_code == 200
     data = response.json()
     assert isinstance(data, list)
