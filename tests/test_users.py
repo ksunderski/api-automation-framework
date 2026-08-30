@@ -53,3 +53,10 @@ def test_delete_user():
     data = response.json()
     assert response.status_code == 200
     assert data == {}
+
+def test_get_nonexistent_user():
+    client = ApiClient()
+    response = client.get("/users/1000")
+    data = response.json()
+    assert response.status_code == 404
+    assert data == {}

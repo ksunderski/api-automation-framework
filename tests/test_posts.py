@@ -58,3 +58,10 @@ def test_get_post_by_id():
     assert "title" in post
     assert "body" in post
     assert "userId" in post
+
+def test_get_non_existent_post():
+    client = ApiClient()
+    response = client.get("/posts/1000")
+    data = response.json()
+    assert response.status_code == 404
+    assert data == {}
