@@ -1,9 +1,5 @@
-from clients.api_client import ApiClient
-
-
-def test_get_comments():
-    client = ApiClient()
-    response = client.get("/comments")
+def test_get_comments(api_client):
+    response = api_client.get("/comments")
     assert response.status_code == 200
     comments = response.json()
     assert type(comments) == list
@@ -14,10 +10,9 @@ def test_get_comments():
     assert "email" in comments[0]
     assert "body" in comments[0]
 
-def test_get_comment_by_id():
+def test_get_comment_by_id(api_client):
     comment_id = 1
-    client = ApiClient()
-    response = client.get(f"/comments/{comment_id}")
+    response = api_client.get(f"/comments/{comment_id}")
     assert response.status_code == 200
     comment = response.json()
     assert isinstance(comment, dict)
@@ -28,9 +23,8 @@ def test_get_comment_by_id():
     assert "body" in comment
     assert "postId" in comment
 
-def test_get_nonexistent_comment():
-    client = ApiClient()
-    response = client.get("/comments/1000")
+def test_get_nonexistent_comment(api_client):
+    response = api_client.get("/comments/1000")
     data = response.json()
     assert response.status_code == 404
     assert data == {}

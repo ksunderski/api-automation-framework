@@ -1,10 +1,8 @@
 import requests
 from config.config import BASE_URL
-from clients.api_client import ApiClient
 
-def test_get_user_by_id():
-    client = ApiClient()
-    response = client.get("/users/1")
+def test_get_user_by_id(api_client):
+    response = api_client.get("/users/1")
     assert response.status_code == 200
     data = response.json()
     assert data["id"] == 1
@@ -12,9 +10,8 @@ def test_get_user_by_id():
     assert "username" in data
     assert "email" in data
 
-def test_get_users():
-    client = ApiClient()
-    response = client.get("/users")
+def test_get_users(api_client):
+    response = api_client.get("/users")
     assert response.status_code == 200
     data = response.json()
     assert isinstance(data, list)
@@ -54,9 +51,8 @@ def test_delete_user():
     assert response.status_code == 200
     assert data == {}
 
-def test_get_nonexistent_user():
-    client = ApiClient()
-    response = client.get("/users/1000")
+def test_get_nonexistent_user(api_client):
+    response = api_client.get("/users/1000")
     data = response.json()
     assert response.status_code == 404
     assert data == {}
