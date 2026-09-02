@@ -23,8 +23,3 @@ def test_get_comment_by_id(api_client):
     assert "body" in comment
     assert "postId" in comment
 
-def test_get_nonexistent_comment(api_client):
-    response = api_client.get("/comments/1000")
-    data = response.json()
-    assert response.status_code == 404
-    assert data == {}

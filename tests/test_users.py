@@ -1,4 +1,5 @@
 import requests
+import pytest
 from config.config import BASE_URL
 
 def test_get_user_by_id(api_client):
@@ -51,8 +52,16 @@ def test_delete_user():
     assert response.status_code == 200
     assert data == {}
 
-def test_get_nonexistent_user(api_client):
-    response = api_client.get("/users/1000")
+@pytest.mark.parametrize(
+    "nonexistent_endpoint",
+    [
+        "/users/1000",
+        "/posts/1000",
+        "/comments/1000",
+    ],
+)
+def test_get_nonexistent_resource(api_client, nonexistent_endpoint):
+    response = api_client.get(nonexistent_endpoint)
     data = response.json()
     assert response.status_code == 404
     assert data == {}
