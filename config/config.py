@@ -1,2 +1,3 @@
+import os
 
-BASE_URL = "https://jsonplaceholder.typicode.com"
+BASE_URL = os.getenv("BASE_URL", default="https://jsonplaceholder.typicode.com")
