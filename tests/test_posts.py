@@ -17,9 +17,8 @@ from config.config import BASE_URL
         }
     ],
 )
-
-def test_create_post(new_post):
-    response = requests.post(BASE_URL + "/posts", json=new_post)
+def test_create_post(new_post, api_client):
+    response = api_client.post("/posts", json=new_post)
     data = response.json()
     assert response.status_code == 201
     assert "id" in data

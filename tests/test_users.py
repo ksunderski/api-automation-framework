@@ -23,13 +23,13 @@ def test_get_users(api_client):
     assert "username" in user
     assert "email" in user
 
-def test_create_user():
+def test_create_user(api_client):
     new_user = {
         "name": "Anna Smith",
         "username": "annasmith",
         "email": "anna.smith@test.com"
     }
-    response = requests.post(BASE_URL + "/users", json=new_user)
+    response = api_client.post("/users", json=new_user)
     data = response.json()
     assert response.status_code == 201
     assert "id" in data
@@ -37,17 +37,17 @@ def test_create_user():
     assert data["username"] == new_user["username"]
     assert data["email"] == new_user["email"]
 
-def test_update_user_email():
+def test_update_user_email(api_client):
     new_email = "updated.user@test.com"
     user = {"email": new_email}
-    response = requests.patch(BASE_URL + "/users/1", json=user)
+    response = api_client.patch("/users/1", json=user)
     data = response.json()
     assert response.status_code == 200
     assert data["email"] == new_email
     assert data["id"] == 1
 
-def test_delete_user():
-    response = requests.delete(BASE_URL + "/users/1")
+def test_delete_user(api_client):
+    response = api_client.delete("/users/1")
     data = response.json()
     assert response.status_code == 200
     assert data == {}
