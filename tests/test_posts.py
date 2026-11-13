@@ -1,6 +1,5 @@
-import requests
 import pytest
-from config.config import BASE_URL
+
 
 @pytest.mark.parametrize(
     "new_post",

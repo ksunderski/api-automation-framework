@@ -1,6 +1,5 @@
-import requests
 import pytest
-from config.config import BASE_URL
+
 
 def test_get_user_by_id(api_client):
     response = api_client.get("/users/1")
